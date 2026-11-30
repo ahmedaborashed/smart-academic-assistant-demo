@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Academic Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+body { background: radial-gradient(circle at top right, #1e1b4b 0%, #090d16 60%, #020617 100%); }
+
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;color:#e2e8f0;min-height:100vh;display:flex}
+.premium-glass{background:rgba(15,23,42,.45);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07)}
+aside{width:320px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+aside h1{font-size:20px;font-weight:700;margin:0 0 24px}
+aside .meta{font-size:14px;color:#94a3b8;line-height:1.9}
+aside .meta b{color:#e2e8f0;font-weight:600}
+aside .foot{font-size:12px;color:#64748b}
+main{flex:1;padding:24px;display:flex;flex-direction:column;gap:24px}
+section.premium-glass{border-radius:12px;padding:24px}
+h2{font-size:16px;font-weight:700;margin:0 0 12px;color:#818cf8}
+input[type=file]{font-size:13px;color:#cbd5e1;margin-bottom:12px;display:block}
+button{font-family:inherit;font-size:14px;color:#fff;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:#4f46e5}
+button:hover{background:#6366f1}
+.chatwrap{display:flex;flex-direction:column;height:500px}
+#chatBox{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.msg{padding:12px;border-radius:12px;font-size:14px;line-height:1.5;background:rgba(30,41,59,.4)}
+.msg.ai{background:rgba(79,70,229,.2)}
+.msg.sys{background:rgba(22,163,74,.2)}
+.row{display:flex;gap:12px}
+.row input{flex:1;padding:12px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;font-family:inherit;font-size:14px}
+.row button{background:#9333ea;padding:12px 20px;border-radius:8px}
+.row button:hover{background:#a855f7}
+.note{font-size:13px;color:#94a3b8;margin-top:12px}
+@media (max-width:900px){aside{display:none}}
+
+</style>
+</head>
+<body>
+<aside class="premium-glass">
+  <div>
+    <h1>📚 Academic AI</h1>
+    <div class="meta">
+      <div>📁 Files: <b>1</b></div>
+      <div>📄 Active Doc: <b>doc_8f21</b></div>
+      <div>🧠 Model: local LLM (Ollama)</div>
+      <div>📑 Chunks indexed: <b>148</b></div>
+    </div>
+  </div>
+  <div class="foot">Smart Academic Assistant</div>
+</aside>
+<main>
+  <section class="premium-glass">
+    <h2>Upload Document</h2>
+    <input type="file">
+    <button>Upload</button>
+    <p class="note">Upload successful ✔ ID: doc_8f21</p>
+  </section>
+  <section class="premium-glass chatwrap">
+    <div id="chatBox">
+      <div class="msg sys"><b>System:</b> Document uploaded successfully</div>
+      <div class="msg"><b>You:</b> What are the main findings of the paper?</div>
+      <div class="msg ai"><b>AI:</b> The paper compares three retrieval strategies for document Q&amp;A. The main finding is that chunk-level embeddings with a reranking step improve answer accuracy by 18% over plain similarity search.</div>
+      <div class="msg"><b>You:</b> Summarize the methodology in three lines.</div>
+      <div class="msg ai"><b>AI:</b> 1) Documents are parsed into overlapping chunks. 2) Each chunk is embedded and stored in a vector index. 3) Retrieved chunks are reranked and passed to the local LLM to compose the answer.</div>
+    </div>
+    <div class="row">
+      <input placeholder="Ask about your document...">
+      <button>Send</button>
+    </div>
+  </section>
+</main>
+<div style="position:fixed;left:12px;bottom:12px;z-index:9999;background:rgba(0,0,0,.55);color:#fff;font:12px/1.4 Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.3px;direction:ltr;">Demo preview · design only (HTML + CSS)</div>
+</body>
+</html>
